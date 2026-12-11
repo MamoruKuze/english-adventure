@@ -5,7 +5,7 @@
   const calibrating = new URLSearchParams(location.search).get('calibrate') === '1';
   const names = {'sentence-adventure': '句子冒险', 'full-text': '全文跟读'};
   let config, adapter, selectedModule, selectedId, drafts = {}, dirty = false;
-  let token = 0, previewEnd = null, frame, focusBefore, previousOverflow;
+  let token = 0, previewEnd = null, cancelPreviewEnd = () => {}, focusBefore, previousOverflow;
   const $ = id => document.getElementById(id);
   const ready = fetch(configUrl, {cache: 'no-store'}).then(r => {
     if (!r.ok) throw new Error('config');
@@ -68,10 +68,30 @@
     if (video.src !== source) video.src = source;
     return range(module, index);
   }
+  // Shared by production playback and calibration audition. timeupdate alone
+  // can arrive about 250 ms late; compensate only 40 ms, preserving saved times.
+  const endPauseLead = 0.04;
+  function watchEnd(video, start, end, reached = () => {}) {
+    const stopAt = Math.max(start, end - Math.min(endPauseLead, (end-start)/2));
+    let frame, timer, cancelled = false;
+    function cancel() {
+      cancelled = true; cancelAnimationFrame(frame); clearInterval(timer);
+      for (const type of ['timeupdate','pause','ended','emptied']) video.removeEventListener(type, type==='timeupdate'?check:cancel);
+    }
+    function check() {
+      if (cancelled || video.paused) return;
+      if (video.currentTime >= stopAt) { cancel(); video.pause(); reached(); }
+    }
+    function tick() { check(); if (!cancelled) frame = requestAnimationFrame(tick); }
+    video.addEventListener('timeupdate',check);
+    for (const type of ['pause','ended','emptied']) video.addEventListener(type,cancel);
+    timer = setInterval(check,20); tick();
+    return cancel;
+  }
   function stopPreview() {
     token++;
     previewEnd = null;
-    cancelAnimationFrame(frame);
+    cancelPreviewEnd();
     $('clipPreview')?.pause();
   }
   function message(text = '') { $('calMessage').textContent = text; }
@@ -178,12 +198,8 @@
     try {
       if (!await seek(video, r[0], current) || current!==token || $('clipModal').hidden) return;
       previewEnd = r[1]; await video.play();
-      const tick = () => {
-        if (current !== token || previewEnd === null) return;
-        if (video.currentTime >= previewEnd) { video.pause(); previewEnd = null; return; }
-        frame = requestAnimationFrame(tick);
-      };
-      tick();
+      if (current !== token) return;
+      cancelPreviewEnd = watchEnd(video,r[0],r[1],()=>{previewEnd=null;});
     } catch (_) { if (current===token) message('请再次点击试听按钮播放。'); }
   }
   function save() {
@@ -273,5 +289,5 @@
       }
     });
   }
-  window.CourseVideo={calibrating,ready,range,setSource,attach,open,stopPreview};
+  window.CourseVideo={calibrating,ready,range,setSource,attach,open,stopPreview,watchEnd};
 })();
