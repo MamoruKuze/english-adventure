@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "settings": {
+    "voice": "en-US-JennyNeural",
+    "rate": "-15%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "phrases": {
+    "I have": "i-have-b6d1b3a098cc",
+    "a blue toy car": "a-blue-toy-car-92c3ff8c5fe8",
+    "a red toy boat": "a-red-toy-boat-f05b37d9c9be",
+    "my book": "my-book-48a6e7d3187e",
+    "my homework": "my-homework-a729c72bfc51",
+    "It's time to": "it-s-time-to-8e6dde63b539",
+    "time to play": "time-to-play-a701523245e2",
+    "time to work": "time-to-work-df4ccf5e124d",
+    "my toys": "my-toys-af69991cd9b6",
+    "put away": "put-away-ba1d01959efd"
+  },
+  "words": {
+    "I": {
+      "default": "i-8f3e43a0c2cb",
+      "contexts": {}
+    },
+    "have": {
+      "default": "have-f6b6bc1cd6d7",
+      "contexts": {}
+    },
+    "a": {
+      "default": "a-b50fb1562ba7",
+      "contexts": {
+        "weak-article": "a-b50fb1562ba7"
+      }
+    },
+    "blue": {
+      "default": "blue-08f35b0eed85",
+      "contexts": {}
+    },
+    "toy": {
+      "default": "toy-f4694cc9671a",
+      "contexts": {}
+    },
+    "car": {
+      "default": "car-8f27791a97cb",
+      "contexts": {}
+    },
+    "red": {
+      "default": "red-65522259a909",
+      "contexts": {}
+    },
+    "boat": {
+      "default": "boat-c1b429f907eb",
+      "contexts": {}
+    },
+    "my": {
+      "default": "my-bbaa07a36401",
+      "contexts": {}
+    },
+    "book": {
+      "default": "book-67d35cbbdc4b",
+      "contexts": {}
+    },
+    "homework": {
+      "default": "homework-db7eeb73e4d3",
+      "contexts": {}
+    },
+    "It's": {
+      "default": "it-s-9979253a1000",
+      "contexts": {}
+    },
+    "time": {
+      "default": "time-fa66c6cedaee",
+      "contexts": {}
+    },
+    "to": {
+      "default": "to-14d2526a1d34",
+      "contexts": {}
+    },
+    "play": {
+      "default": "play-31304222cd8b",
+      "contexts": {}
+    },
+    "work": {
+      "default": "work-3874739778e2",
+      "contexts": {}
+    },
+    "toys": {
+      "default": "toys-98688de85f90",
+      "contexts": {}
+    },
+    "put": {
+      "default": "put-87daa1db0c8b",
+      "contexts": {}
+    },
+    "away": {
+      "default": "away-c0590278e287",
+      "contexts": {}
+    }
+  },
+  "clips": {
+    "have-f6b6bc1cd6d7": {
+      "text": "have",
+      "spokenText": "have",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "have-f6b6bc1cd6d7.mp3",
+      "bytes": 9936,
+      "sha256": "afc4554afc9e971d6c9cf22011883cf58da5f6656deffbae70c2cc6800156bcc"
+    },
+    "i-8f3e43a0c2cb": {
+      "text": "I",
+      "spokenText": "I",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "i-8f3e43a0c2cb.mp3",
+      "bytes": 10368,
+      "sha256": "4105e6eb7648b88c51b6f55e6b36c976a3a92aeeac315f8632607081f4454bf2"
+    },
+    "i-have-b6d1b3a098cc": {
+      "text": "I have",
+      "spokenText": "I have",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "i-have-b6d1b3a098cc.mp3",
+      "bytes": 11232,
+      "sha256": "ad8b10a0e4543e5ecd5bb84c4d454e8796f6522b7d440725b14d8da35e7b8a10"
+    },
+    "blue-08f35b0eed85": {
+      "text": "blue",
+      "spokenText": "blue",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "blue-08f35b0eed85.mp3",
+      "bytes": 10224,
+      "sha256": "ff7118aaf8c1cc6225c33d02a2e4f0af52205806bafa7a4c5d4b124c5e287b00"
+    },
+    "a-blue-toy-car-92c3ff8c5fe8": {
+      "text": "a blue toy car",
+      "spokenText": "a blue toy car",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "a-blue-toy-car-92c3ff8c5fe8.mp3",
+      "bytes": 14832,
+      "sha256": "6608ffbb58e5145087cfae832bb817f7eea67b6ef8af6205ef8521c26a4224aa"
+    },
+    "car-8f27791a97cb": {
+      "text": "car",
+      "spokenText": "car",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "car-8f27791a97cb.mp3",
+      "bytes": 10080,
+      "sha256": "53f36ce2f4ef92df675ef5a29e52a8e7a7d02f73b6c66c10c93509c638264ccc"
+    },
+    "toy-f4694cc9671a": {
+      "text": "toy",
+      "spokenText": "toy",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "toy-f4694cc9671a.mp3",
+      "bytes": 10368,
+      "sha256": "d68adb49fdfd4f4fe6169beef60e6a15698ab1b07e07024a804a569e4d4b40f9"
+    },
+    "a-b50fb1562ba7": {
+      "text": "a",
+      "spokenText": "uh",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "a-b50fb1562ba7.mp3",
+      "bytes": 9648,
+      "sha256": "afddef03a8e192802a09e7e1183a0a05bf6a09c2c518f4462558258ebabb3420"
+    },
+    "red-65522259a909": {
+      "text": "red",
+      "spokenText": "red",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "red-65522259a909.mp3",
+      "bytes": 10224,
+      "sha256": "b0322b4d31d46b31ade342dc13ddea45a7eaabd915ff97b02bbf6e679b66361e"
+    },
+    "a-red-toy-boat-f05b37d9c9be": {
+      "text": "a red toy boat",
+      "spokenText": "a red toy boat",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "a-red-toy-boat-f05b37d9c9be.mp3",
+      "bytes": 14256,
+      "sha256": "3c66ec66d698f8cb33dbe104aeb43289baa920eb79fdf029d5e148efeb9776f7"
+    },
+    "boat-c1b429f907eb": {
+      "text": "boat",
+      "spokenText": "boat",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "boat-c1b429f907eb.mp3",
+      "bytes": 10368,
+      "sha256": "6482d9d87116d769e86517c97942628642035110b16a9e7376a92783c13d015e"
+    },
+    "my-bbaa07a36401": {
+      "text": "my",
+      "spokenText": "my",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "my-bbaa07a36401.mp3",
+      "bytes": 9648,
+      "sha256": "df3a8c2bb7db6d67de0e7c876415af692cadde0815b6e414f437bb869af1913d"
+    },
+    "my-book-48a6e7d3187e": {
+      "text": "my book",
+      "spokenText": "my book",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "my-book-48a6e7d3187e.mp3",
+      "bytes": 11520,
+      "sha256": "4f05d36a469f21046efc386a825c4a6e53022f15f0e5127269111fa01c3ff322"
+    },
+    "book-67d35cbbdc4b": {
+      "text": "book",
+      "spokenText": "book",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "book-67d35cbbdc4b.mp3",
+      "bytes": 10224,
+      "sha256": "2dc78cd24c8dfed5dc56f60ea5d6fb43f8736c9c0777a947d8333f3ab8dba8e8"
+    },
+    "my-homework-a729c72bfc51": {
+      "text": "my homework",
+      "spokenText": "my homework",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "my-homework-a729c72bfc51.mp3",
+      "bytes": 12672,
+      "sha256": "bbff200e061399fbd9d37576410ce1cef3d210490608e95952f1113aeadd6338"
+    },
+    "it-s-time-to-8e6dde63b539": {
+      "text": "It's time to",
+      "spokenText": "It's time to",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "it-s-time-to-8e6dde63b539.mp3",
+      "bytes": 12240,
+      "sha256": "87fe063517fe1ab24f6a5f3134f3ee57acd23e8d59d7e31d3bfd4faa65bb94bb"
+    },
+    "it-s-9979253a1000": {
+      "text": "It's",
+      "spokenText": "It's",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "it-s-9979253a1000.mp3",
+      "bytes": 9648,
+      "sha256": "3ac022f3c8b7d2f306d888798cbfe02fe6a12d374e770f3457e8a1be3562b3c7"
+    },
+    "homework-db7eeb73e4d3": {
+      "text": "homework",
+      "spokenText": "homework",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "homework-db7eeb73e4d3.mp3",
+      "bytes": 11664,
+      "sha256": "78c2040fd4360ed3ff13e1f26ebe63760144796f089da87ddb5f7ffb493e429a"
+    },
+    "time-fa66c6cedaee": {
+      "text": "time",
+      "spokenText": "time",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "time-fa66c6cedaee.mp3",
+      "bytes": 10368,
+      "sha256": "3af8eca3f2dc444476d5b940aa5f5d935bf3833c2ed6cca2a35d7f4d0ae3cb2e"
+    },
+    "to-14d2526a1d34": {
+      "text": "to",
+      "spokenText": "to",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "to-14d2526a1d34.mp3",
+      "bytes": 9072,
+      "sha256": "98ebdf6b9da1e2677e84463031fbf7104b24c2b4e90cba74927441228dd97378"
+    },
+    "time-to-play-a701523245e2": {
+      "text": "time to play",
+      "spokenText": "time to play",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "time-to-play-a701523245e2.mp3",
+      "bytes": 13104,
+      "sha256": "04d3ef6c7604e2ace176eec4df90d0ae5a1e693e5cb3286fc8379af16efe0359"
+    },
+    "play-31304222cd8b": {
+      "text": "play",
+      "spokenText": "play",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "play-31304222cd8b.mp3",
+      "bytes": 10512,
+      "sha256": "fe9d8ac7cda0d2459902d3264b48cbf80281ab4fa82e19d85f3581204d39826e"
+    },
+    "time-to-work-df4ccf5e124d": {
+      "text": "time to work",
+      "spokenText": "time to work",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "time-to-work-df4ccf5e124d.mp3",
+      "bytes": 12816,
+      "sha256": "87d3dcd2817c5fe9b30ea67361aa1bc7a0a6c4e99bcdef77e9de95eb0a763aab"
+    },
+    "work-3874739778e2": {
+      "text": "work",
+      "spokenText": "work",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "work-3874739778e2.mp3",
+      "bytes": 10368,
+      "sha256": "f8443a74f26077172e6b12a475e984ff2863de683a83dd1fd33c46fdb9cbec7b"
+    },
+    "my-toys-af69991cd9b6": {
+      "text": "my toys",
+      "spokenText": "my toys",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "my-toys-af69991cd9b6.mp3",
+      "bytes": 13104,
+      "sha256": "3fc6b43830ec9fc873118e5bed4e3ac52daa3be3b3f54f9bc506844d9545db80"
+    },
+    "put-away-ba1d01959efd": {
+      "text": "put away",
+      "spokenText": "put away",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "put-away-ba1d01959efd.mp3",
+      "bytes": 11520,
+      "sha256": "ba67b29850c8d684f0aae73f8ed29fce8a85bb30388c519e41ec06941a61bc4c"
+    },
+    "toys-98688de85f90": {
+      "text": "toys",
+      "spokenText": "toys",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "toys-98688de85f90.mp3",
+      "bytes": 11232,
+      "sha256": "ae524c297b251e3a3f56e1971a0eb471a44bdd4b4ba73df63465e4c7be5f1b13"
+    },
+    "put-87daa1db0c8b": {
+      "text": "put",
+      "spokenText": "put",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "put-87daa1db0c8b.mp3",
+      "bytes": 10224,
+      "sha256": "1ea3fa7a3fd1aaa58b07948fc15b90ac4c0d640194562472cd72519ad5c988d2"
+    },
+    "away-c0590278e287": {
+      "text": "away",
+      "spokenText": "away",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "away-c0590278e287.mp3",
+      "bytes": 10368,
+      "sha256": "7e8998be74fc9b0bf744f0e137e9a99782ae03f6c707737d7d4d3f8ef2bd4e82"
+    }
+  }
+}
