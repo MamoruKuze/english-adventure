@@ -16,7 +16,11 @@
     "time to play": "time-to-play-a701523245e2",
     "time to work": "time-to-work-df4ccf5e124d",
     "my toys": "my-toys-af69991cd9b6",
-    "put away": "put-away-ba1d01959efd"
+    "put away": "put-away-ba1d01959efd",
+    "I love": "i-love-1b832b47e623",
+    "my car and boat": "my-car-and-boat-16632df63754",
+    "a blue pencil": "a-blue-pencil-f999b7d1f16c",
+    "put my toys away": "put-my-toys-away-838f0a66e28e"
   },
   "words": {
     "I": {
@@ -95,6 +99,18 @@
     },
     "away": {
       "default": "away-c0590278e287",
+      "contexts": {}
+    },
+    "love": {
+      "default": "love-c0a93b1d607a",
+      "contexts": {}
+    },
+    "and": {
+      "default": "and-90a484cb9d97",
+      "contexts": {}
+    },
+    "pencil": {
+      "default": "pencil-31dfbcb8c66a",
       "contexts": {}
     }
   },
@@ -475,6 +491,97 @@
       "file": "away-c0590278e287.mp3",
       "bytes": 10368,
       "sha256": "7e8998be74fc9b0bf744f0e137e9a99782ae03f6c707737d7d4d3f8ef2bd4e82"
+    },
+    "i-love-1b832b47e623": {
+      "text": "I love",
+      "spokenText": "I love",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "i-love-1b832b47e623.mp3",
+      "bytes": 11520,
+      "sha256": "81c11387bbdf66c8b28849b0684dc7765ea2e7ee936fe91fd0d2f00dfc2675de"
+    },
+    "my-car-and-boat-16632df63754": {
+      "text": "my car and boat",
+      "spokenText": "my car and boat",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "my-car-and-boat-16632df63754.mp3",
+      "bytes": 14256,
+      "sha256": "dae5f478321b499fab4defbeaf680e784a5010dda70334091a431189c0e7b22a"
+    },
+    "love-c0a93b1d607a": {
+      "text": "love",
+      "spokenText": "love",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "love-c0a93b1d607a.mp3",
+      "bytes": 10224,
+      "sha256": "a512278303dd45b21b7a49cea8ad42dd0131b15ef7cf774d9753aefe1638107a"
+    },
+    "and-90a484cb9d97": {
+      "text": "and",
+      "spokenText": "and",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "and-90a484cb9d97.mp3",
+      "bytes": 9792,
+      "sha256": "3ea4d5d17e6fc08c208d1c651c161119585bc4883ae354f74d4cc26ad883b201"
+    },
+    "pencil-31dfbcb8c66a": {
+      "text": "pencil",
+      "spokenText": "pencil",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "pencil-31dfbcb8c66a.mp3",
+      "bytes": 11232,
+      "sha256": "36448830c0b1c6594f386b591f0d90936868017f7934b37d13dfb48b6d1fa2b2"
+    },
+    "a-blue-pencil-f999b7d1f16c": {
+      "text": "a blue pencil",
+      "spokenText": "a blue pencil",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "a-blue-pencil-f999b7d1f16c.mp3",
+      "bytes": 13968,
+      "sha256": "a07a3a896ef9c800efd8dda1c21bc588b6eb2d1d8f0835964ad824395ff2e073"
+    },
+    "put-my-toys-away-838f0a66e28e": {
+      "text": "put my toys away",
+      "spokenText": "put my toys away",
+      "settings": {
+        "voice": "en-US-JennyNeural",
+        "rate": "-15%",
+        "pitch": "+0Hz",
+        "volume": "+0%"
+      },
+      "file": "put-my-toys-away-838f0a66e28e.mp3",
+      "bytes": 14832,
+      "sha256": "8f077b0361c83d67908bd2d6486258d5d35168dcf28b4666cfc24997f9ccd511"
     }
   }
 }

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "courseId": "P35",
+  "courseName": "P35 · Listen and chant",
+  "videos": [
+    {
+      "videoId": "p35-original-v1",
+      "src": "../../assets/videos/p35-original.mp4",
+      "sha256": "4e276fc8e1030642bb334d795f6923614f642bf896cdf366eaa1287a15617680",
+      "duration": 57.051429
+    }
+  ],
+  "modules": {
+    "sentence-adventure": [
+      "p35-clip-001-take-1",
+      "p35-clip-002-take-1",
+      "p35-clip-008-take-1",
+      "p35-clip-003-take-1",
+      "p35-clip-009-take-1",
+      "p35-clip-004-take-1",
+      "p35-clip-010-take-1",
+      "p35-clip-005-take-1",
+      "p35-clip-006-take-1",
+      "p35-clip-007-take-1"
+    ],
+    "full-text": [
+      "p35-clip-001-take-1",
+      "p35-clip-002-take-1",
+      "p35-clip-008-take-1",
+      "p35-clip-003-take-1",
+      "p35-clip-009-take-1",
+      "p35-clip-004-take-1",
+      "p35-clip-010-take-1",
+      "p35-clip-005-take-1",
+      "p35-clip-006-take-1",
+      "p35-clip-007-take-1"
+    ]
+  },
+  "clips": [
+    {
+      "clipId": "p35-clip-001-take-1",
+      "sentenceId": "p35-sentence-001",
+      "videoId": "p35-original-v1",
+      "text": "I have a blue toy car.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 12,
+      "end": 16,
+      "status": "pending",
+      "updatedAt": null
+    },
+    {
+      "clipId": "p35-clip-002-take-1",
+      "sentenceId": "p35-sentence-002",
+      "videoId": "p35-original-v1",
+      "text": "I have a red toy boat.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 16,
+      "end": 19.7,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T15:25:35.999Z"
+    },
+    {
+      "clipId": "p35-clip-008-take-1",
+      "sentenceId": "p35-sentence-008",
+      "videoId": "p35-original-v1",
+      "text": "I have my toys.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 20.5,
+      "end": 22.6,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T16:12:13.814Z"
+    },
+    {
+      "clipId": "p35-clip-003-take-1",
+      "sentenceId": "p35-sentence-003",
+      "videoId": "p35-original-v1",
+      "text": "It's time to play.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 22.5,
+      "end": 24.5,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T15:26:20.806Z"
+    },
+    {
+      "clipId": "p35-clip-009-take-1",
+      "sentenceId": "p35-sentence-009",
+      "videoId": "p35-original-v1",
+      "text": "I love my car and boat.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 24.5,
+      "end": 27.7,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T16:12:49.669Z"
+    },
+    {
+      "clipId": "p35-clip-004-take-1",
+      "sentenceId": "p35-sentence-004",
+      "videoId": "p35-original-v1",
+      "text": "I have my book.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 35,
+      "end": 37.3,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T15:27:03.482Z"
+    },
+    {
+      "clipId": "p35-clip-010-take-1",
+      "sentenceId": "p35-sentence-010",
+      "videoId": "p35-original-v1",
+      "text": "I have a blue pencil.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 38,
+      "end": 41.6,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T16:13:32.802Z"
+    },
+    {
+      "clipId": "p35-clip-005-take-1",
+      "sentenceId": "p35-sentence-005",
+      "videoId": "p35-original-v1",
+      "text": "I have my homework.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 42.5,
+      "end": 45.1,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T16:13:57.623Z"
+    },
+    {
+      "clipId": "p35-clip-006-take-1",
+      "sentenceId": "p35-sentence-006",
+      "videoId": "p35-original-v1",
+      "text": "It's time to work.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 46.6,
+      "end": 48.6,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T16:14:05.436Z"
+    },
+    {
+      "clipId": "p35-clip-007-take-1",
+      "sentenceId": "p35-sentence-007",
+      "videoId": "p35-original-v1",
+      "text": "I put my toys away.",
+      "modules": [
+        "sentence-adventure",
+        "full-text"
+      ],
+      "start": 48.4,
+      "end": 51.8,
+      "status": "calibrated",
+      "updatedAt": "2026-12-11T15:52:57.910Z"
+    }
+  ]
+}

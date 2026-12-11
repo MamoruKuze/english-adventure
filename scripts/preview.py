@@ -5,6 +5,7 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 RELOAD = b"""<script>
@@ -60,6 +61,38 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             path = Path(self.translate_path(self.path))
             if path.is_dir() and route.endswith('/'):
                 path = path / 'index.html'
+            # Browser video seeking requires byte ranges, as served by GitHub Pages.
+            if path.suffix.lower() == '.mp4' and path.is_file() and self.headers.get('Range'):
+                size = path.stat().st_size
+                match = re.fullmatch(r'bytes=(\d*)-(\d*)', self.headers['Range'])
+                start, end = 0, size - 1
+                if match and any(match.groups()):
+                    first, last = match.groups()
+                    if first:
+                        start = int(first)
+                        end = min(int(last), size - 1) if last else size - 1
+                    else:
+                        start = max(0, size - int(last))
+                        if int(last) == 0:
+                            start = size
+                else:
+                    start = size
+                if start > end or start >= size:
+                    self.send_response(416)
+                    self.send_header('Content-Range', f'bytes */{size}')
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
+                    return BytesIO()
+                with path.open('rb') as source:
+                    source.seek(start)
+                    body = source.read(end - start + 1)
+                self.send_response(206)
+                self.send_header('Content-Type', 'video/mp4')
+                self.send_header('Accept-Ranges', 'bytes')
+                self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                return BytesIO(body)
             if path.suffix.lower() != '.html' or not path.is_file():
                 return super().send_head()
             body = path.read_bytes()

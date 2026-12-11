@@ -1,0 +1,181 @@
+{
+  "courseId": "P35",
+  "courseName": "Listen and chant",
+  "version": "V1.19",
+  "videoConfig": "./video-config.json",
+  "phrases": [
+    [
+      "I have",
+      "我有",
+      "🤲"
+    ],
+    [
+      "a blue toy car",
+      "一辆蓝色的玩具汽车",
+      "🚙"
+    ],
+    [
+      "a red toy boat",
+      "一艘红色的玩具船",
+      "⛵"
+    ],
+    [
+      "my book",
+      "我的书",
+      "📕"
+    ],
+    [
+      "my homework",
+      "我的家庭作业",
+      "📝"
+    ],
+    [
+      "It's time to",
+      "到……的时间了",
+      "⏰"
+    ],
+    [
+      "time to play",
+      "玩耍时间",
+      "🪁"
+    ],
+    [
+      "time to work",
+      "学习时间",
+      "✏️"
+    ],
+    [
+      "my toys",
+      "我的玩具",
+      "🧸"
+    ],
+    [
+      "put away",
+      "收拾好",
+      "🧺"
+    ],
+    [
+      "I love",
+      "我喜欢",
+      "💛"
+    ],
+    [
+      "my car and boat",
+      "我的汽车和小船",
+      "🚙"
+    ],
+    [
+      "a blue pencil",
+      "一支蓝色的铅笔",
+      "✏️"
+    ],
+    [
+      "put my toys away",
+      "把我的玩具收起来",
+      "🧺"
+    ]
+  ],
+  "sentences": [
+    [
+      "I have a blue toy car.",
+      "我有一辆蓝色的玩具汽车。",
+      "🚙"
+    ],
+    [
+      "I have a red toy boat.",
+      "我有一艘红色的玩具船。",
+      "⛵"
+    ],
+    [
+      "I have my toys.",
+      "我有我的玩具。",
+      "🧸"
+    ],
+    [
+      "It's time to play.",
+      "该玩耍了。",
+      "🪁"
+    ],
+    [
+      "I love my car and boat.",
+      "我喜欢我的汽车和小船。",
+      "💛"
+    ],
+    [
+      "I have my book.",
+      "我有我的书。",
+      "📕"
+    ],
+    [
+      "I have a blue pencil.",
+      "我有一支蓝色的铅笔。",
+      "✏️"
+    ],
+    [
+      "I have my homework.",
+      "我有我的家庭作业。",
+      "📝"
+    ],
+    [
+      "It's time to work.",
+      "该学习了。",
+      "✏️"
+    ],
+    [
+      "I put my toys away.",
+      "我把玩具收起来。",
+      "🧺"
+    ]
+  ],
+  "sentenceIds": [
+    "p35-sentence-001",
+    "p35-sentence-002",
+    "p35-sentence-008",
+    "p35-sentence-003",
+    "p35-sentence-009",
+    "p35-sentence-004",
+    "p35-sentence-010",
+    "p35-sentence-005",
+    "p35-sentence-006",
+    "p35-sentence-007"
+  ],
+  "progressMigration": {
+    "id": "p35-ten-sentences-v1",
+    "fromSentenceIds": [
+      "p35-sentence-001",
+      "p35-sentence-002",
+      "p35-sentence-003",
+      "p35-sentence-004",
+      "p35-sentence-005",
+      "p35-sentence-006",
+      "p35-sentence-007"
+    ],
+    "toSentenceIds": [
+      "p35-sentence-001",
+      "p35-sentence-002",
+      "p35-sentence-008",
+      "p35-sentence-003",
+      "p35-sentence-009",
+      "p35-sentence-004",
+      "p35-sentence-010",
+      "p35-sentence-005",
+      "p35-sentence-006",
+      "p35-sentence-007"
+    ]
+  },
+  "legacyCalibrationMigration": {
+    "id": "p35-index-clips-to-stable-v1",
+    "storageKey": "p35-clips-v1",
+    "videoId": "p35-original-v1",
+    "videoSha256": "4e276fc8e1030642bb334d795f6923614f642bf896cdf366eaa1287a15617680",
+    "fromClipIds": [
+      "p35-clip-001-take-1",
+      "p35-clip-002-take-1",
+      "p35-clip-003-take-1",
+      "p35-clip-004-take-1",
+      "p35-clip-005-take-1",
+      "p35-clip-006-take-1",
+      "p35-clip-007-take-1"
+    ]
+  }
+}

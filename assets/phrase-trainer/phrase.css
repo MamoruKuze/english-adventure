@@ -1,50 +1,7 @@
-/* Shared visual template; scoped to phrase training only. */
-body.play.phrase .phraseCard {
-  background: #fff0c3 url('../images/phrase-classroom.webp') center / 100% 100% no-repeat;
-  border-radius: 16px;
-  min-height: 160px;
-  padding: 22px 22px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
-}
-body.play.phrase .phraseCard .phraseword {
-  width: 100%;
-  font-size: clamp(28px, 9vw, 48px);
-  color: #243c59;
-  font-weight: 800;
-  white-space: nowrap;
-  line-height: 1.25;
-  margin: 0 0 5px;
-}
-body.play.phrase .phraseCard .phrase-translation { margin: 0 0 8px; color: #71634f; }
-body.play.phrase .phraseCard .phraseListen {
-  flex: none;
-  background: #fffbef;
-  color: #2b527b;
-  border: 1px solid #e4c37b;
-  border-radius: 24px;
-  font-size: 14px;
-  padding: 6px 14px;
-  margin: 0;
-}
-body.play.phrase .phraseCard .phraseListen:active { transform: scale(.97); }
-body.play.phrase .tasknav { gap: 3px; }
-body.play.phrase .tasknav button { min-width: 0; padding: 5px 0; }
-@media (max-height: 700px) {
-  body.play.phrase .phraseCard { min-height: 140px; padding: 16px 20px 12px; }
-  body.play.phrase .tiles { margin: 4px 0; }
-}
-body.play.phrase .candidateWords.puzzleComplete { display: none; }
-@media (max-height: 620px) {
-  body.play.phrase #petScene { height: 44px; }
-  body.play.phrase #petMessage { min-height: 16px; font-size: 12px; }
-  body.play.phrase .phraseCard { min-height: 120px; padding: 12px 18px 10px; }
-  body.play.phrase .panel { padding: 6px; }
-  body.play.phrase .phraseCard .phraseword { font-size: clamp(25px, 8vw, 36px); }
-  body.play.phrase .readStar { height: 48px; }
-  body.play.phrase .tasknav button { font-size: 12px; padding: 4px 0; }
-  body.play.phrase .navrow { margin: 3px 0; }
-}
+/* Shared 16:9 classroom card. Text, translation, and speaker remain real HTML. */
+body.play.phrase .phraseCard{position:relative;width:100%;aspect-ratio:16/9;min-height:0;padding:0;background:#fff0c3 url('../images/phrase-classroom-v2.webp') center/100% 100% no-repeat;border-radius:18px;overflow:hidden;margin:0 0 8px}
+body.play.phrase .phraseCard .phraseword{position:absolute;left:14%;top:35%;width:72%;font-family:var(--round);font-size:clamp(29px,8.5vw,58px);font-weight:1000;color:#082667;white-space:nowrap;line-height:1.15;text-align:center;margin:0;letter-spacing:-.7px;text-wrap:nowrap}
+body.play.phrase .phraseCard .phraseListen{position:absolute;top:61%;left:50%;transform:translateX(-50%);width:13%;aspect-ratio:1;height:auto;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(#ffe96a,#ffbd11);border:2px solid #ffdc59;box-shadow:inset 0 2px #fff2ab,0 2px #ed9f05;color:white}
+body.play.phrase .phraseCard .phraseListen svg{width:56%;height:56%;pointer-events:none}body.play.phrase .phraseCard .phraseListen:not(:disabled):active{transform:translateX(-50%) translateY(2px);box-shadow:inset 0 2px #fff2ab,0 1px #ed9f05}
+body.play.phrase .phrase-translation{margin:2px 0 10px;font-size:16px;color:#7c8b80}body.play.phrase .candidateWords.puzzleComplete{display:none}body.play.phrase .tiles{margin:8px 0}body.play.phrase .tiles button{font-size:clamp(21px,5.5vw,32px)}body.play.phrase .tasknav{gap:5px}body.play.phrase .tasknav button{font-size:15px;padding:6px 0}
+@media(max-height:700px) and (max-width:699px){body.play.phrase .panel{padding:6px}body.play.phrase .phraseCard{border-radius:14px;margin-bottom:5px}body.play.phrase .phraseCard .phraseword{font-size:clamp(25px,8vw,44px)}body.play.phrase .phrase-translation{font-size:14px;margin-bottom:6px}body.play.phrase .tiles{margin:5px 0;gap:6px}body.play.phrase .tiles button{padding:6px 9px;font-size:21px}body.play.phrase .slot{min-height:45px;padding:5px}body.play.phrase .slot .placeholder{height:29px}body.play.phrase .tasknav{margin-top:6px;gap:4px}body.play.phrase .tasknav button{font-size:13px;padding:4px 0}}

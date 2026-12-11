@@ -21,11 +21,18 @@ def read_phrases(course):
     source = course.read_text(encoding='utf-8')
     if course.suffix == '.json':
         data = json.loads(source)
+        if isinstance(data, dict):
+            data = data.get('phrases')
     else:
         match = re.search(r'const\s+phrases\s*=\s*(\[.*?\]);', source, re.S)
         if not match:
-            raise ValueError('Course must define const phrases=[...] or supply a phrase JSON array')
+            entry = re.search(r'data-course=["\']([^"\']+)["\']', source)
+            if entry:
+                return read_phrases((course.parent / entry.group(1)).resolve())
+            raise ValueError('Course must define phrases or link a data-course JSON file')
         data = ast.literal_eval(match.group(1))
+    if not isinstance(data, list):
+        raise ValueError('Course phrases must be a list')
     return [row if isinstance(row, str) else row[0] for row in data]
 
 
