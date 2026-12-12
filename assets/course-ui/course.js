@@ -74,7 +74,31 @@ let attempt=0, lineIndex=0, lineTexts=Array(sentences.length).fill('');
 function submitLines(){if(recording||busy||lineTexts.some(t=>!t))return;transcript=lineTexts.join(' ');finishScore();render()}
 function finishScore(){result=score(transcript);if(result>=CourseSpeech.threshold){firstPass=!saved.done[key()];saved.done[key()]='auto';delete saved.weak[key()];petReact(true,firstPass)}else{saved.weak[key()]=true;petReact(false,false)}save()}
 function selectLine(i){if(recording||busy)return;lineIndex=i;result=null;notice='';render()}
-function mic(){if(CourseVideo.calibrating)return;clearTimeout(advanceTimer);if(stage===0)PhraseAudio.stop();if(recording){stop();return}if(busy)return;const R=CourseSpeech.api();result=null;transcript='';notice='';if(!R){notice='请使用支持英语语音识别的 Chrome 浏览器。';render();return}const id=++attempt;let error='',finalText='',partial='',r;try{halt();r=CourseSpeech.create(R);recognition=r;busy=true;render();r.onstart=()=>{if(id!==attempt)return;busy=false;recording=true;render()};r.onresult=e=>{if(id!==attempt)return;const expected=item()[0];const all=Array.from(e.results);finalText=bestCandidate(all.filter(x=>x.isFinal),expected);partial=bestCandidate(all.filter(x=>!x.isFinal),expected);transcript=bestCandidate(all,expected);wordFeedback()};r.onerror=e=>{if(id===attempt)error=e.error};r.onend=()=>{if(id!==attempt)return;++attempt;recognition=null;recording=false;busy=false;transcript=finalText.trim();if(transcript){
+let useOffline=false;
+function offerOffline(){
+  useOffline=true;
+  notice='原生识别不可用，再点「我来读」启用离线识别（首次约 46 MB）。';
+  render();
+}
+function mic(){if(CourseVideo.calibrating)return;clearTimeout(advanceTimer);if(stage===0)PhraseAudio.stop();if(recording){stop();return}if(busy)return;const R=CourseSpeech.api();result=null;transcript='';notice='';if(!R&&!useOffline)return offerOffline();const id=++attempt;let error='',finalText='',partial='',r;try{halt();const offline=useOffline;
+r=offline?OfflineSpeech.create(message=>{
+  if(id!==attempt)return;
+  notice=message;
+  const label=document.querySelector('.status');
+  if(label)label.textContent=message;
+  else render();
+}):CourseSpeech.create(R);recognition=r;busy=true;render();r.onstart=()=>{if(id!==attempt)return;notice='';busy=false;recording=true;render()};r.onresult=e=>{if(id!==attempt)return;const expected=item()[0];const all=Array.from(e.results);finalText=bestCandidate(all.filter(x=>x.isFinal),expected);partial=bestCandidate(all.filter(x=>!x.isFinal),expected);transcript=bestCandidate(all,expected);wordFeedback()};r.onerror=e=>{
+  if(id!==attempt)return;
+  error=e.error;
+  if(offline){
+    ++attempt;
+    r.abort();
+    recognition=null;
+    recording=busy=false;
+    notice=e.reason||(error==='no-speech'?'没有听清，请再读一次。':'无法访问麦克风，请检查权限。');
+    render();
+  }
+};r.onend=()=>{if(id!==attempt)return;++attempt;recognition=null;recording=false;busy=false;transcript=finalText.trim();if(transcript){
   finishScore();
   if(stage===2 && result>=CourseSpeech.threshold){
     const question=key(), completedAttempt=attempt;
@@ -89,7 +113,9 @@ function mic(){if(CourseVideo.calibrating)return;clearTimeout(advanceTimer);if(s
       if(stage===2 && key()===question && attempt===completedAttempt && result>=CourseSpeech.threshold)pass();
     },1000);
   }
-}else{const messages={'no-speech':'没有听清，请再读一次。','aborted':'识别已中止，请重试。','network':'语音服务网络异常，请检查网络。','not-allowed':'请允许 Chrome 使用麦克风。','audio-capture':'无法访问麦克风。'};notice=messages[error]||'未获得识别结果，请再读一次。'}render()};r.start()}catch(e){recognition=null;recording=false;busy=false;notice='语音识别启动失败：'+e.name;render()}}
+}else if(!offline&&['network','service-not-allowed','language-not-supported','not-allowed'].includes(error)){
+  return offerOffline();
+}else{const messages={'no-speech':'没有听清，请再读一次。','aborted':'识别已中止，请重试。','network':'语音服务网络异常，请检查网络。','not-allowed':'请允许 Chrome 使用麦克风。','audio-capture':'无法访问麦克风。'};notice=messages[error]||'未获得识别结果，请再读一次。'}render()};r.start()}catch(e){recognition=null;recording=false;busy=false;if(!useOffline)return offerOffline();notice='语音识别启动失败：'+e.name;render()}}
 function stop(){if(!recording||!recognition)return;recording=false;busy=true;render();try{recognition.stop()}catch(e){busy=false;recognition=null;++attempt;notice='识别结束失败，请重试。';render()}}
 function showReadingVictory(){
   if(document.getElementById('readingVictory'))return;

@@ -24,7 +24,7 @@
     if(typeof data?.pass!=='boolean'||!Number.isFinite(data.time))return;
     $('checkOpen').textContent='重新检测';
     $('checkSummary').classList.toggle('pass',data.pass);
-    $('checkSummary').textContent=data.pass?(data.offline?'离线检测通过，课程使用原生识别':'检测通过，可以开始学习'):'上次检测未通过，仍可进入课程';
+    $('checkSummary').textContent=data.pass?(data.offline?'离线检测通过，课程优先使用原生识别':'检测通过，可以开始学习'):'上次检测未通过，仍可进入课程';
     $('checkTime').textContent=(data.offline?'离线 · ':'')+'上次检测 '+new Date(data.time).toLocaleString('zh-CN');
   }
   try{summary(JSON.parse(localStorage.getItem(storage)))}catch{}
@@ -40,6 +40,7 @@
   }
   function reset(){
     cancel();
+    $('offlineProgress').hidden=true;
     $('checkPractice').hidden=false;
     $('checkResult').hidden=true;
     $('checkDetails').open=false;
@@ -51,10 +52,10 @@
     read.textContent='我来读';
     engine.disabled=read.disabled=example.disabled=false;
   }
-  function close(){reset();OfflineSpeech.release();modal.close()}
+  function close(){reset();modal.close()}
   $('checkOpen').onclick=()=>{reset();modal.showModal()};
   $('checkClose').onclick=close;
-  modal.oncancel=()=>{reset();OfflineSpeech.release()};
+  modal.oncancel=()=>{reset()};
   window.addEventListener('pagehide',close);
   example.onclick=async()=>{
     const id=++revision;
@@ -147,8 +148,12 @@
       try{run.recognizer?.abort()}catch{}
     };
     try{
-      const r=run.recognizer=offline?OfflineSpeech.create(message=>{
-        if(active===run)$('checkStatus').textContent=message;
+      const r=run.recognizer=offline?OfflineSpeech.create((message,percent)=>{
+        if(active!==run)return;
+        const bar=$('offlineProgress');
+        bar.hidden=!Number.isFinite(percent);
+        if(!bar.hidden)bar.value=percent;
+        $('checkStatus').textContent=message;
       }):speech.create(run.api);
       r.onstart=()=>{
         if(active!==run)return;

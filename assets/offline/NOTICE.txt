@@ -5,3 +5,4 @@ Vosk small English US 0.15, Alpha Cephei, Apache-2.0
 https://alphacephei.com/vosk/models
 Browser archive from https://github.com/fiddle-app/voice-models
 Archive SHA-256: 3bbf14cdab784964e2a6bf7347627b09ee747ab757c15a004ece788814309ad3
+Worker modified for streamed progress and optional IndexedDB persistence.
