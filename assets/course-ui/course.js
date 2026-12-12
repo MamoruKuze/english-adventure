@@ -80,12 +80,47 @@ function mic(){if(CourseVideo.calibrating)return;clearTimeout(advanceTimer);if(s
   if(stage===2 && result>=80){
     const question=key(), completedAttempt=attempt;
     clearTimeout(advanceTimer);
-    advanceTimer=setTimeout(()=>{
+    if(idx===sentences.length-1){
+      if(sentences.every((_,i)=>saved.done['2:'+i])){
+        render();
+        showReadingVictory();
+        return;
+      }
+    }else advanceTimer=setTimeout(()=>{
       if(stage===2 && key()===question && attempt===completedAttempt && result>=80)pass();
-    },800);
+    },1000);
   }
 }else{const messages={'no-speech':'没有听清，请再读一次。','aborted':'识别已中止，请重试。','network':'语音服务网络异常，请检查网络。','not-allowed':'请允许 Chrome 使用麦克风。','audio-capture':'无法访问麦克风。'};notice=messages[error]||'未获得识别结果，请再读一次。'}render()};r.start()}catch(e){recognition=null;recording=false;busy=false;notice='语音识别启动失败：'+e.name;render()}}
 function stop(){if(!recording||!recognition)return;recording=false;busy=true;render();try{recognition.stop()}catch(e){busy=false;recognition=null;++attempt;notice='识别结束失败，请重试。';render()}}
+function showReadingVictory(){
+  if(document.getElementById('readingVictory'))return;
+  const layer=document.createElement('div');
+  layer.id='readingVictory';
+  layer.setAttribute('role','status');
+  layer.innerHTML=`<div class="victoryCard">
+    <strong>闯关成功！</strong>
+    <div class="victoryPrize" aria-hidden="true">🏆${LearningUI.star}</div>
+    <b>太棒啦！你完成了全文朗读！</b>
+  </div>`;
+  const colors=['#ff557b','#16aceb','#70ce4a','#ff9400','#aa73ee'];
+  for(let i=0;i<32;i++){
+    const particle=document.createElement('i'),angle=i*Math.PI/16;
+    particle.setAttribute('aria-hidden','true');
+    particle.textContent=i%3?'▰':'★';
+    particle.style.color=colors[i%colors.length];
+    particle.style.setProperty('--dx',Math.cos(angle)*(36+i%4*4)+'%');
+    particle.style.setProperty('--dy',Math.sin(angle)*(39+i%5*3)+'%');
+    layer.firstElementChild.append(particle);
+  }
+  const main=document.querySelector('main');
+  main.inert=true;
+  document.body.append(layer);
+  setTimeout(()=>{
+    layer.remove();
+    main.inert=false;
+    pass();
+  },1000);
+}
 function pass(){if(CourseVideo.calibrating)return;if(recording||busy||!saved.done[key()])return;let next=idx+1<levels[stage].length?idx+1:-1;if(next<0){if(!levels[stage].every((_,j)=>saved.done[stage+':'+j]))return;halt();stage=-2;render()}else{idx=next;resetItem()}}
 function render(){ document.body.classList.toggle("play",stage>=0);document.body.classList.toggle("calibrating",CourseVideo.calibrating);document.body.classList.toggle("phrase",stage===0);document.body.classList.toggle("sentence",stage===1);document.body.classList.toggle("fulltext",stage===2);$('pet').before($('lessonHeader'));$('mediaOverview').hidden=stage<=0;$('fullTextOverview').replaceChildren();$('fullTextOverview').hidden=stage!==2; $('coins').textContent='🪙 '+balance();petRender();let a=$('app');$('videoDock').hidden=stage<=0;$('lessonHeader').innerHTML=stage<0?'':`<div class="row navrow"><button class="homeNav" aria-label="返回学习地图" onclick="openStage(-1)" ${recording||busy?'disabled':''}>${LearningUI.home}</button><b class="lessonTitle">${names[stage]} <span class="lessonFraction">${idx+1}/${levels[stage].length}</span></b><b class="starBalance">⭐ ${completed()}</b></div>${LearningUI.progress(levels[stage].length,idx,levels[stage].map((_,j)=>!!saved.done[stage+':'+j]))}`;if(stage===-1||stage===-2){let all=levels.every((l,s)=>count(s)===l.length);a.innerHTML=`<h1>${all?'🏆 朗读小达人！':stage===-2?'🎉 本关完成！':'周末英语挑战'}</h1><p>从短语到整篇课文，一步一步收集金币！</p><div class="panel"><div class="row"><b>冒险进度</b><b>${completed()}/${totalItems}</b></div><progress max="${totalItems}" value="${completed()}"></progress><small>待强化：${Object.keys(saved.weak).length} 项</small></div>`+levels.map((l,s)=>`<button class="stage" onclick="openStage(${s})"><span class="emoji">${icons[s]}</span><span style="flex:1"><small>LEVEL 0${s+1}</small><h2>${names[s]}</h2><small>${count(s)}/${l.length} 已完成</small></span><b>${count(s)===l.length?'✓':'→'}</b></button>`).join('')+`<details><summary>家长查看学习记录</summary>${levels.map((l,s)=>'<p><b>'+names[s]+'</b><br>'+l.map((x,i)=>(saved.done[s+':'+i]?'✓ ':saved.weak[s+':'+i]?'↻ ':'○ ')+x[0]).join(' · ')+'</p>').join('')}<button onclick="$('resetModal').showModal()">重置进度</button></details>`;return}let x=item(),puzzle=stage===0,correct=!puzzle||picked.map(i=>order[i].w).join(' ')===x[0];a.innerHTML=`<div class="panel center">${puzzle?'<div class="phraseCard">':''}<div class="word ${puzzle?'phraseword':''}">${marked(x[0])}</div>${puzzle?`<button class="phraseListen" onclick="speak()" ${recording||busy?'disabled':''} aria-label="播放完整短语">${LearningUI.speaker}</button></div>`:''}<div class="phrase-translation">${x[1]}</div>${puzzle?`<div class="tiles slot" id="puzzleSlots">${x[0].split(' ').map((w,j)=>j<picked.length?`<button onclick="sayWord(order[picked[${j}]].w)" ${recording||busy?'disabled':''}>${order[picked[j]].w}</button>`:`<span class="placeholder" style="width:${Math.max(28,w.length*10)}px"></span>`).join('')}</div><div class="tiles candidateWords ${correct?'puzzleComplete':''}">${order.map((o,j)=>`<button class="${picked.includes(j)?'tileused':''}" onclick="chooseWord(${j},this)" ${picked.includes(j)||recording||busy?'disabled':''}>${o.w}</button>`).join('')}</div>${correct?'<div class="puzzleCompleteNotice">⭐ 拼对啦！现在读出来。</div>':picked.length===order.length?'再调整一下顺序吧！':''}`:''}<div class="row readbar" style="justify-content:center;margin-top:8px"><button class="readStar ${recording?'active':''}" aria-label="${recording?'读完了':'我来读'}" onclick="mic()" ${!correct||busy||CourseVideo.calibrating?'disabled':''}>${LearningUI.readButton(recording)}</button></div>${recording?'<p class="status">● 正在识别，请大声朗读</p>':busy?'<p>正在等待语音识别…</p>':''}${notice?'<p class="status">'+notice+'</p>':''}${result!==null?`<div class="reward ${result<80?'bad':''}"><h2>${result}% ${result>=80?'⭐⭐⭐':'再试一次'}</h2><p>${result>=80?(firstPass?'太棒啦！获得 '+rewards[stage]+' 枚金币（首次答对）':'太棒啦！答对了！'):'再试一次，你可以的！'}</p></div>`:''}</div>${stage===2?`<div class="fullList">${sentences.map((y,j)=>`<button class="${j===idx?'current':''} ${saved.done['2:'+j]?'done':''}" onclick="openStage(2,${j})" ${recording||busy?'disabled':''}><span class="lineIndex">${saved.done['2:'+j]?'✓':j+1}</span><span>${y[0]}</span></button>`).join('')}</div>`:''}<div class="row navrow"><button onclick="openStage(stage,idx-1)" ${idx===0||recording||busy?'disabled':''}>‹ 上一题</button><button onclick="${idx===levels[stage].length-1?'pass()':'openStage(stage,idx+1)'}" ${recording||busy||(stage===2&&!saved.done[key()])||(idx===levels[stage].length-1&&!levels[stage].every((_,j)=>saved.done[stage+':'+j]))?'disabled':''}>${idx===levels[stage].length-1?'完成本关 ✓':'下一题 ›'}</button></div><div class="tiles tasknav">${levels[stage].map((_,j)=>`<button class="${j===idx?'current':saved.done[stage+':'+j]?'done':''}" onclick="openStage(${stage},${j})" ${recording||busy?'disabled':''}>${j+1}</button>`).join('')}</div>`;if(stage===2){const heading=document.createElement('b');heading.className='overviewTitle';heading.textContent='📖 全文朗读进度';$('fullTextOverview').append(heading,a.querySelector('.fullList'))}wordFeedback();if(puzzle)PhraseAudio.fitCard(document.querySelector('.phraseCard .phraseword'))}
 if(!saved.perLine){saved.perLine=true;save();}const vid=$('video');CourseVideo.attach({stop:halt,current:()=>({module:stage>0?videoModule():null,index:idx}),navigate:(module,index)=>openStage(module==='full-text'?2:1,index)});CourseVideo.ready.then(config=>{if(config&&!vid.src)CourseVideo.setSource(vid,'sentence-adventure',0);else if(!config)$('clipHint').textContent='课程视频配置暂不可用，请刷新'});vid.addEventListener('playing',()=>{$('clipPlay').hidden=true});vid.addEventListener('pause',()=>{$('clipPlay').hidden=false});vid.addEventListener('error',()=>{$('clipHint').textContent='视频加载失败，请刷新页面';$('clipPlay').hidden=false});vid.addEventListener('click',()=>{if(vid.paused)playClip();else halt()});render();

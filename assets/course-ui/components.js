@@ -18,7 +18,7 @@
     return `<div class="stepProgress" role="progressbar" aria-label="本关学习进度" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done.filter(Boolean).length}">${done.map((yes,i)=>`<span class="${yes?'stepDone':i===current?'stepCurrent':'stepPending'}" aria-hidden="true">${yes?'✓':''}</span>`).join('')}</div>`;
   }
   const home=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 15 13-12 13 12h-4v13h-7v-9h-5v9H7V15Z" fill="#3d91ec" stroke="#3d91ec" stroke-width="2" stroke-linejoin="round"/></svg>`;
-  window.LearningUI={readButton,speaker,celebrate,progress,home};
+  window.LearningUI={star,readButton,speaker,celebrate,progress,home};
   document.fonts?.addEventListener('loadingdone',()=>window.PhraseAudio?.fitCard(document.querySelector('.phraseCard .phraseword')));
   document.fonts?.ready.then(()=>window.PhraseAudio?.fitCard(document.querySelector('.phraseCard .phraseword')));
 })();
