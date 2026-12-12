@@ -146,7 +146,7 @@
     PhraseAudio.stop();
     if(!ReadingEngine.ready)return;
     const offline=engine.value==='offline';
-    const run=active={id:++revision,start:performance.now(),offline,api:offline?'Whisper Base.en ONNX Q8':speech.api(),groups:[]};
+    const run=active={id:++revision,start:performance.now(),offline,api:offline?'Whisper Tiny.en ONNX Q8':speech.api(),groups:[]};
     if(!window.isSecureContext)return finish(run,'请使用 HTTPS 或本机 localhost 地址检测麦克风。');
     if(!run.api)return finish(run,'浏览器不支持语音识别，请更换浏览器。');
     engine.disabled=example.disabled=read.disabled=true;

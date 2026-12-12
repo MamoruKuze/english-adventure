@@ -1,3 +1,3 @@
-Whisper Base.en by OpenAI (MIT). Xenova/whisper-base.en ONNX 8-bit, snapshot 95bf40a508535962c6483ead40270b2e32267508, split for static hosting.
+Whisper Tiny.en by OpenAI (MIT). Xenova/whisper-tiny.en ONNX 8-bit, snapshot 79fb389fc764e7c395bd330e9531d9d32ada7049, split for static hosting.
 Transformers.js 2.17.2, Apache-2.0 (LICENSE.txt).
 ONNX Runtime Web 1.14.0, MIT (onnx-license.txt).

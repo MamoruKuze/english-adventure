@@ -1,15 +1,20 @@
-import files from '../offline/base-en.js';
+import files from '../offline/tiny-en-q8.js';
 import {env,pipeline} from '../offline/transformers-2.17.2.js';
 
 const root=new URL('../offline/',import.meta.url);
 const wasm=env.backends.onnx.wasm;
-wasm.numThreads=1;
+
 wasm.proxy=false;
 wasm.simd=wasm.simd!==false && WebAssembly.validate(new Uint8Array([
   0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,30,1,28,0,65,0,253,15,253,12,
   0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,253,186,1,26,11
 ]));
-const binary=wasm.simd?'ort-wasm-simd.wasm':'ort-wasm.wasm';
+// WASM threads require cross-origin isolation. Never change site headers here.
+const threads=wasm.simd&&self.crossOriginIsolated&&typeof SharedArrayBuffer==='function'
+  &&!new URL(import.meta.url).searchParams.has('single')
+  ?Math.min(4,Math.max(1,(navigator.hardwareConcurrency||2)-1)):1;
+wasm.numThreads=threads;
+const binary=threads>1?'ort-wasm-simd-threaded.wasm':wasm.simd?'ort-wasm-simd.wasm':'ort-wasm.wasm';
 const names=Object.keys(files).filter(n=>!n.endsWith('.wasm')||n===binary);
 const size=n=>files[n].reduce((sum,[,length])=>sum+length,0);
 const total=names.reduce((sum,n)=>sum+size(n),0);
@@ -52,7 +57,20 @@ async function piece(cache,hash,length,output,start){
 }
 async function prepare(){
   let cache;
-  try{cache=await caches.open('ea-whisper-base-en-q8-v1')}catch{}
+  try{
+    cache=await caches.open('ea-whisper-tiny-en-q8-v1');
+    const previous='ea-whisper-base-en-q8-v1';
+    if(await caches.has(previous)){
+      const old=await caches.open(previous);
+      // Keep only identical, content-addressed resources before dropping Base.
+      for(const [hash] of Object.values(files).flat()){
+        const key=new URL(hash+'.bin',root).href;
+        const response=await old.match(key);
+        if(response)await cache.put(key,response).catch(()=>{});
+      }
+      await caches.delete(previous);
+    }
+  }catch{}
   const assets=new Map();
   for(const name of names){
     const data=new Uint8Array(size(name));
@@ -85,7 +103,14 @@ async function prepare(){
     async put(){}
   };
   try{
-    recognizer=await pipeline('automatic-speech-recognition','whisper-base.en',{quantized:true,local_files_only:true});
+    recognizer=await pipeline('automatic-speech-recognition','whisper-tiny.en',{quantized:true,local_files_only:true});
+    // Warm up the encoder and both decoder branches once, outside the microphone path.
+    await recognizer(new Float32Array(16000),{do_sample:false,num_beams:1,max_new_tokens:2});
+  }catch(error){
+    if(threads===1)throw error;
+    // ORT cannot reset its WASM backend in-place. Restart with the cached weights.
+    update('single');
+    return;
   }finally{URL.revokeObjectURL(url);assets.clear()}
   update('ready');
 }
@@ -96,7 +121,10 @@ function connect(port){
     if(data.close){clients.delete(port);return}
     if(!data.samples)return;
     queue=queue.then(async()=>{
-      const {text}=await recognizer(data.samples,{do_sample:false,num_beams:1,max_new_tokens:48,condition_on_prev_tokens:false});
+      if(!clients.has(port))return;
+      // Keep one greedy pass. Bound long hallucinations on short utterances.
+      const limit=Math.min(48,Math.max(16,Math.ceil(data.voiced*12)+8));
+      const {text}=await recognizer(data.samples,{do_sample:false,num_beams:1,max_new_tokens:limit,condition_on_prev_tokens:false});
       const transcript=text.trim();
       // Never prompt with the answer. Discard repetitive or implausibly dense output.
       const count=transcript.split(/\s+/).length;

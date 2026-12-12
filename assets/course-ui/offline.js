@@ -1,6 +1,7 @@
 window.ReadingEngine=(()=>{
   const url=new URL(document.currentScript.src);
   url.pathname=url.pathname.replace(/offline\.js$/,'whisper-worker.js');
+  // Keep the existing manual engine choice across the model upgrade.
   const preference='ea:whisper-base-en:choice:v1';
   let mode='offline',worker,port,request=0,session,timeout;
   try{if(sessionStorage.getItem(preference)==='native')mode='native'}catch{}
@@ -20,25 +21,28 @@ window.ReadingEngine=(()=>{
     session?.fail('离线识别中断，请重试。');
     notify();
   }
-  function start(shared=true,retry=false){
+  function start(shared=true,retry=false,single=false){
     disconnect();
     state={phase:'loading'};
     notify();
     const useShared=shared&&typeof SharedWorker==='function';
     try{
-      const options={type:'module',name:retry?'whisper-'+Date.now():'whisper-base-en'};
-      worker=useShared?new SharedWorker(url,options):new Worker(url,options);
+      const options={type:'module',name:retry?'whisper-'+Date.now():'whisper-tiny-en-q8'};
+      const workerURL=new URL(url);
+      if(single)workerURL.searchParams.set('single','1');
+      worker=useShared?new SharedWorker(workerURL,options):new Worker(workerURL,options);
       port=worker.port||worker;
       const current=port;
       const watch=()=>{clearTimeout(timeout);timeout=setTimeout(failed,120000)};
       watch();
       worker.onerror=()=>{
         if(current!==port)return;
-        if(useShared&&!state.total)start(false);
+        if(useShared&&!state.total)start(false,retry,single);
         else failed();
       };
       port.onmessage=({data})=>{
         if(current!==port)return;
+        if(data.phase==='single'&&!single){start(shared,retry,true);return}
         if(data.phase){
           state=data;
           clearTimeout(timeout);
@@ -47,7 +51,7 @@ window.ReadingEngine=(()=>{
         }else if(data.id===session?.id)session.result(data);
       };
       port.start?.();
-    }catch{if(useShared)start(false);else failed()}
+    }catch{if(useShared)start(false,retry,single);else failed()}
   }
   function paint(container){
     if(!container)return;

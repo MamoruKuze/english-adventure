@@ -1,14 +1,14 @@
 export default {
   "config.json": [
     [
-      "5c390f2c6ba84ddeb7e362cd8b2123832911407850174e64d7081ccc36df2d64",
+      "37a1073be00d19118c06557896c7c148598f4d8277edc0f5bc07c9f5554839f1",
       2202
     ]
   ],
   "generation_config.json": [
     [
-      "1e57ed56ad1bd7f08a49ece7fe7daada674573805a35f8bdbbe68380aab5b1ee",
-      1500
+      "132c95ba9db45f4498f2eab3fea7c1d6a174005010f8f6b7d20cfd5e9795996b",
+      1590
     ]
   ],
   "preprocessor_config.json": [
@@ -31,30 +31,18 @@ export default {
   ],
   "decoder_model_merged_quantized.onnx": [
     [
-      "b08eebdae4d3a93669830eb4967174c2735f6879221e839c4296eefd9a6ea635",
+      "b35dd0b46540e9f64462b5200bed8a23ae6e254a130a68fcf2e8bbeb7715f125",
       16777216
     ],
     [
-      "d94d1cc571589b4522b3d39f9b9d69cc46256efd6a8b942b216b7bafd2325ff7",
-      16777216
-    ],
-    [
-      "706cb605a357b1ed79d153b6cb41ecba14d76fc07bdd72a11f4a541f0081a7ed",
-      16777216
-    ],
-    [
-      "b640332a93ce15880323f6082e5e2c44627e2a740dfee4337d725fca1bd2a355",
-      3375379
+      "80330a21a18678fe6e63862c266051c8d306596790ae4cf4c61a55943e9ddbcc",
+      13950166
     ]
   ],
   "encoder_model_quantized.onnx": [
     [
-      "e00a8a447fcc7734a8b99be8656538eb8974418b788f087dd93c1ef5c843fdc3",
-      16777216
-    ],
-    [
-      "e2a272f93852a79c4a31581125ff7f97bce3a558dd742b2b58dd2cd9fd2ea376",
-      6423640
+      "8cc3c6f8563d1b3fbd2c5af9f64c2bed8b020bc593c402d1ef53b9f08fbf1b90",
+      10124913
     ]
   ],
   "ort-wasm.wasm": [
@@ -67,6 +55,12 @@ export default {
     [
       "9bd07bababc65f53d061f457233eeae501be7ceb8a2adb9eef52d87fe776d865",
       10014674
+    ]
+  ],
+  "ort-wasm-simd-threaded.wasm": [
+    [
+      "ac23f2f3cbd519a65a0796f7c79eb34ead4c1f6f31eb06e14ed8a9579d697ef6",
+      9960821
     ]
   ]
 };
