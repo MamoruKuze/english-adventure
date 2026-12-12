@@ -1,0 +1,7 @@
+vosk-browser 0.0.8 by Ciaran O’Reilly, Apache-2.0
+https://github.com/ccoreilly/vosk-browser
+Modified embedded worker to fetch three SHA-256 checked model parts sequentially.
+Vosk small English US 0.15, Alpha Cephei, Apache-2.0
+https://alphacephei.com/vosk/models
+Browser archive from https://github.com/fiddle-app/voice-models
+Archive SHA-256: 3bbf14cdab784964e2a6bf7347627b09ee747ab757c15a004ece788814309ad3

@@ -1,14 +1,16 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英语冒险岛</title><style>body{margin:0;background:#fff8e9;color:#293c51;font-family:system-ui,sans-serif}main{max-width:640px;margin:auto;padding:32px 20px}a{display:block;background:white;border:2px solid #e6ddcb;border-radius:24px;padding:24px;color:inherit;text-decoration:none;box-shadow:0 4px 0 #e6ddcb}small{color:#667085}strong{display:block;font-size:24px;margin:12px 0}span{display:inline-block;background:#387bdc;color:white;padding:12px 20px;border-radius:12px;margin-top:20px}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/course-ui/theme.css?v=6fa35d34d3debd01"><link rel="stylesheet" href="assets/course-ui/check.css?v=6fa35d34d3debd01"><body class="landing"><main><small>ENGLISH ADVENTURE</small><h1>🌈 英语冒险岛</h1><p>选择你的学习任务，开启今天的冒险！</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>英语冒险岛</title><style>body{margin:0;background:#fff8e9;color:#293c51;font-family:system-ui,sans-serif}main{max-width:640px;margin:auto;padding:32px 20px}a{display:block;background:white;border:2px solid #e6ddcb;border-radius:24px;padding:24px;color:inherit;text-decoration:none;box-shadow:0 4px 0 #e6ddcb}small{color:#667085}strong{display:block;font-size:24px;margin:12px 0}span{display:inline-block;background:#387bdc;color:white;padding:12px 20px;border-radius:12px;margin-top:20px}</style><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/course-ui/theme.css?v=845832c83444aa24"><link rel="stylesheet" href="assets/course-ui/check.css?v=845832c83444aa24"><body class="landing"><main><small>ENGLISH ADVENTURE</small><h1>🌈 英语冒险岛</h1><p>选择你的学习任务，开启今天的冒险！</p>
 <section id="voiceCard" aria-label="语音识别检测">
   <div aria-hidden="true">🎙️</div>
   <div><b>语音识别检测</b><div id="checkSummary">学习前检测麦克风及语音服务。</div><time id="checkTime"></time></div>
   <button id="checkOpen">开始检测</button>
 </section>
-<a class="courseEntry" href="courses/P35/"><small>课程 01 · P35</small><strong>🚙 Listen and chant</strong><p>单词 · 短语 · 句子 · 全文朗读</p><span class="enterCourse">开始冒险 →</span></a><footer id="buildVersion" style="margin-top:24px;text-align:center;font:12px/1.5 system-ui;color:#738091">构建 6fa35d34d3 · 源码 6de77ab902</footer></main>
+<a class="courseEntry" href="courses/P35/"><small>课程 01 · P35</small><strong>🚙 Listen and chant</strong><p>单词 · 短语 · 句子 · 全文朗读</p><span class="enterCourse">开始冒险 →</span></a><footer id="buildVersion" style="margin-top:24px;text-align:center;font:12px/1.5 system-ui;color:#738091">构建 845832c834 · 本地基线 db68485ada</footer></main>
 <dialog id="voiceCheck" aria-labelledby="checkHeading">
   <button id="checkClose" aria-label="关闭检测">×</button>
   <h2 id="checkHeading">语音识别检测</h2>
   <div id="checkPractice">
+    <label>识别方式 <select id="engine"><option value="native">浏览器原生识别</option><option value="offline">本地离线识别</option></select></label>
+    <div id="offlineHint" hidden>首次使用需下载约 46 MB。仅用于本次检测，课程仍用浏览器识别。</div>
     <p>请朗读以下英文短语。</p>
     <button id="checkExample" aria-label="播放标准发音 a red toy boat"><b lang="en-US">a red toy boat</b> 🔊</button>
     <div id="checkStatus" role="status"></div>
@@ -25,7 +27,8 @@
     </details>
   </div>
 </dialog>
-<script src="assets/course-ui/speech.js?v=6fa35d34d3debd01"></script>
-<script src="assets/phrase-trainer/audio.js?v=6fa35d34d3debd01"></script>
-<script src="assets/course-ui/check.js?v=6fa35d34d3debd01"></script>
+<script src="assets/course-ui/speech.js?v=845832c83444aa24"></script>
+<script src="assets/phrase-trainer/audio.js?v=845832c83444aa24"></script>
+<script src="assets/course-ui/offline.js?v=845832c83444aa24"></script>
+<script src="assets/course-ui/check.js?v=845832c83444aa24"></script>
 </body></html>
