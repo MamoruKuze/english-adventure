@@ -4,7 +4,7 @@
   const microphone = `<svg viewBox="0 0 44 52" aria-hidden="true"><defs><linearGradient id="learning-mic-red" x2="0" y2="1"><stop stop-color="#ff9ba2"/><stop offset=".45" stop-color="#fb5a70"/><stop offset="1" stop-color="#e73258"/></linearGradient></defs><g transform="rotate(13 22 26)"><rect x="12" y="3" width="20" height="29" rx="10" fill="url(#learning-mic-red)" stroke="white" stroke-width="3"/><path d="M17 9q5-5 10 0" fill="none" stroke="#ffd3d4" stroke-width="4" stroke-linecap="round"/><path d="M6 23v2a16 16 0 0 0 32 0v-2M22 42v7m-8 0h16" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g></svg>`;
   const speaker = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m15 6-8 6H3v8h4l8 6Z" fill="white" stroke="white" stroke-linejoin="round"/><path d="M21 10q6 6 0 12m5-17q11 11 0 22" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>`;
   function readButton(recording) {
-    return `${star}<span class="readButtonMic">${recording?'<span class="recordStop"></span>':microphone}</span><span class="readButtonLabel">${recording?'读完了':'我来读'}</span>`;
+    return `${star}${recording?'':`<span class="readButtonMic">${microphone}</span>`}<span class="readButtonLabel">${recording?'读完了':'我来读'}</span>`;
   }
   function celebrate(target) {
     if (!target) return;
