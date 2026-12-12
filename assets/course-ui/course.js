@@ -81,13 +81,14 @@ function offerOffline(){
   render();
 }
 function mic(){if(CourseVideo.calibrating)return;clearTimeout(advanceTimer);if(stage===0)PhraseAudio.stop();if(recording){stop();return}if(busy)return;const R=CourseSpeech.api();result=null;transcript='';notice='';if(!R&&!useOffline)return offerOffline();const id=++attempt;let error='',finalText='',partial='',r;try{halt();const offline=useOffline;
-r=offline?OfflineSpeech.create(message=>{
+if(!offline)r=CourseSpeech.create(R);
+else r=CourseSpeech.createOffline(message=>{
   if(id!==attempt)return;
   notice=message;
   const label=document.querySelector('.status');
   if(label)label.textContent=message;
   else render();
-}):CourseSpeech.create(R);recognition=r;busy=true;render();r.onstart=()=>{if(id!==attempt)return;notice='';busy=false;recording=true;render()};r.onresult=e=>{if(id!==attempt)return;const expected=item()[0];const all=Array.from(e.results);finalText=bestCandidate(all.filter(x=>x.isFinal),expected);partial=bestCandidate(all.filter(x=>!x.isFinal),expected);transcript=bestCandidate(all,expected);wordFeedback()};r.onerror=e=>{
+});recognition=r;busy=true;render();r.onstart=()=>{if(id!==attempt)return;notice='';busy=false;recording=true;render()};r.onresult=e=>{if(id!==attempt)return;const expected=item()[0];const all=Array.from(e.results);finalText=bestCandidate(all.filter(x=>x.isFinal),expected);partial=bestCandidate(all.filter(x=>!x.isFinal),expected);transcript=bestCandidate(all,expected);wordFeedback()};r.onerror=e=>{
   if(id!==attempt)return;
   error=e.error;
   if(offline){

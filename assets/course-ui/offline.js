@@ -1,6 +1,6 @@
 /* Audio goes from Web Audio to the local Vosk worker. */
-window.OfflineSpeech=(()=>{
-  const root=new URL('../offline/',document.currentScript.src);
+export const {create}=(()=>{
+  const root=new URL('../offline/',import.meta.url);
   let runtime, model, loading;
   let listener, lastStatus, volatile=false;
   function initialize(){
@@ -50,8 +50,8 @@ window.OfflineSpeech=(()=>{
   function release(){
     if(model){model.terminate();model=loading=null}
   }
-  function create(status){
-    let stream,context,source,node,decoder,ended=false,stopping=false;
+  function create(status,context){
+    let stream,source,node,decoder,ended=false,stopping=false;
     function mute(){
       stream?.getTracks().forEach(track=>track.stop());
       if(node){node.onaudioprocess=null;node.disconnect()}
@@ -81,10 +81,8 @@ window.OfflineSpeech=(()=>{
         }
         let phase='模型加载';
         try{
-          context=new Audio();
-          const resume=context.resume();
           status('正在准备离线模型，请稍候……');
-          const [engine]=await Promise.all([load(status),resume]);
+          const engine=await load(status);
           if(ended)return;
           phase='麦克风启动';
           status((volatile?'模型就绪（本页临时缓存）':'离线模型已就绪')+'，正在启动麦克风……');

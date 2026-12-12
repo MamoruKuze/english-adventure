@@ -148,13 +148,21 @@
       try{run.recognizer?.abort()}catch{}
     };
     try{
-      const r=run.recognizer=offline?OfflineSpeech.create((message,percent)=>{
+      let r;
+      if(!offline){
+        r=speech.create(run.api);
+        r.onerror=e=>run.fail(e);
+      }else{
+        r=speech.createOffline((message,percent)=>{
         if(active!==run)return;
         const bar=$('offlineProgress');
         bar.hidden=!Number.isFinite(percent);
         if(!bar.hidden)bar.value=percent;
         $('checkStatus').textContent=message;
-      }):speech.create(run.api);
+        });
+        r.onerror=e=>run.fail(e,e.reason);
+      }
+      run.recognizer=r;
       r.onstart=()=>{
         if(active!==run)return;
         if(offline){
@@ -172,7 +180,6 @@
           transcript:o.transcript,confidence:Number.isFinite(o.confidence)?o.confidence:unavailable
         }))}));
       };
-      r.onerror=e=>run.fail(e,e.reason);
       r.onend=()=>finish(run);
       run.timeout=setTimeout(()=>run.fail(null,'检测超时，请检查权限及语音服务后重试。'),offline?180000:30000);
       r.start();
