@@ -5,8 +5,18 @@
   const storage='adventure:voice-check:v1', unknown='未知', unavailable='不支持获取';
   let active, revision=0;
   const engine=$('engine');
-  engine.onchange=()=>{
+  ReadingEngine.mount($('modelHome'));
+  ReadingEngine.mount($('offlineHint'));
+  function syncEngine(){
+    engine.value=ReadingEngine.mode;
     $('offlineHint').hidden=engine.value!=='offline';
+    ReadingEngine.paint($('modelHome'));
+    ReadingEngine.paint($('offlineHint'));
+    if(!active)read.disabled=!ReadingEngine.ready;
+  }
+  ReadingEngine.observe(syncEngine);
+  engine.onchange=()=>{
+    ReadingEngine.choose(engine.value);
     $('checkStatus').textContent='';
   };
   const reasons={
@@ -24,7 +34,7 @@
     if(typeof data?.pass!=='boolean'||!Number.isFinite(data.time))return;
     $('checkOpen').textContent='重新检测';
     $('checkSummary').classList.toggle('pass',data.pass);
-    $('checkSummary').textContent=data.pass?(data.offline?'离线检测通过，课程优先使用原生识别':'检测通过，可以开始学习'):'上次检测未通过，仍可进入课程';
+    $('checkSummary').textContent=data.pass?(data.offline?'离线检测通过，可以开始学习':'检测通过，可以开始学习'):'上次检测未通过，仍可进入课程';
     $('checkTime').textContent=(data.offline?'离线 · ':'')+'上次检测 '+new Date(data.time).toLocaleString('zh-CN');
   }
   try{summary(JSON.parse(localStorage.getItem(storage)))}catch{}
@@ -40,7 +50,6 @@
   }
   function reset(){
     cancel();
-    $('offlineProgress').hidden=true;
     $('checkPractice').hidden=false;
     $('checkResult').hidden=true;
     $('checkDetails').open=false;
@@ -50,7 +59,8 @@
     $('checkStatus').textContent='';
     $('checkStatus').classList.remove('live');
     read.textContent='我来读';
-    engine.disabled=read.disabled=example.disabled=false;
+    engine.disabled=example.disabled=false;
+    syncEngine();
   }
   function close(){reset();modal.close()}
   $('checkOpen').onclick=()=>{reset();modal.showModal()};
@@ -84,7 +94,7 @@
     const pass=!!text && score>=speech.threshold;
     const reason=pass?'✓ 检测通过':text?'朗读内容与测试短语不匹配。':
       problem||reasons[run.code]||(interimOnly?'只收到临时结果，未评分。请再读一次，读完后稍等片刻。':'未获得最终识别结果，请再读一次。');
-    const service=run.offline?(text?'本机已识别':'本机处理，无需联网识别'):text?'已返回识别结果':run.code==='network'?'连接失败':
+    const service=run.offline?(text?'本机已识别':run.code?'本机识别未完成':'本机处理，无需联网识别'):text?'已返回识别结果':run.code==='network'?'连接失败':
       run.code==='service-not-allowed'?'服务受限':!run.api?'未启动':interimOnly?'仅返回临时结果':unknown;
     const data={time:Date.now(),pass,offline:run.offline};
     summary(data);
@@ -134,8 +144,9 @@
       return;
     }
     PhraseAudio.stop();
+    if(!ReadingEngine.ready)return;
     const offline=engine.value==='offline';
-    const run=active={id:++revision,start:performance.now(),offline,api:offline?'Vosk en-US 0.15':speech.api(),groups:[]};
+    const run=active={id:++revision,start:performance.now(),offline,api:offline?'Whisper Base.en ONNX Q8':speech.api(),groups:[]};
     if(!window.isSecureContext)return finish(run,'请使用 HTTPS 或本机 localhost 地址检测麦克风。');
     if(!run.api)return finish(run,'浏览器不支持语音识别，请更换浏览器。');
     engine.disabled=example.disabled=read.disabled=true;
@@ -153,13 +164,14 @@
         r=speech.create(run.api);
         r.onerror=e=>run.fail(e);
       }else{
-        r=speech.createOffline((message,percent)=>{
-        if(active!==run)return;
-        const bar=$('offlineProgress');
-        bar.hidden=!Number.isFinite(percent);
-        if(!bar.hidden)bar.value=percent;
-        $('checkStatus').textContent=message;
-        });
+        r=ReadingEngine.create();
+        r.onprocessing=()=>{
+          if(active!==run)return;
+          clearTimeout(run.timeout);
+          read.disabled=true;
+          $('checkStatus').classList.remove('live');
+          $('checkStatus').textContent='正在本机识别……';
+        };
         r.onerror=e=>run.fail(e,e.reason);
       }
       run.recognizer=r;
