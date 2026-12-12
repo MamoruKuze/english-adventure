@@ -47,6 +47,10 @@
 9. 发布完成后简要反馈：本次更新内容、Git Commit 编号、GitHub 推送状态、腾讯云部署状态、正式访问地址及未解决问题。
 10. 无法实际验证的测试项目必须明确标注，不得把代码检查视为实际运行测试通过。默认未获发布授权的修改仍只保留在本地。
 
+### 资源版本与上线核对
+- 每次发布在最终文件确定后执行 `python3 scripts/release_assets.py`，将变动的课程入口与模板一并提交。提交前执行 `python3 scripts/release_assets.py --check`，禁止带过期标识发布。
+- 部署后在本次提交对应的干净工作区运行 `python3 scripts/release_assets.py --verify https://english.hasulab.cn/`，并核对远端 main 提交与部署记录。记录资源版本和结果，文件一致不代表已取得平台构建状态。规则详见 COURSE_TEMPLATE.md。
+
 ## 四、沟通与反馈
 
 每次修改完成后，仅简要反馈以下内容：

@@ -4,7 +4,10 @@
   const audio = new Audio();
   audio.preload = 'auto';
   let manifest, generation = 0;
-  const ready = fetch(new URL('manifest.json', root))
+  const library = new URL('manifest.json', root);
+  const revision = new URL(document.currentScript.src).searchParams.get('v');
+  if (revision) library.searchParams.set('v', revision);
+  const ready = fetch(library, {cache:'no-cache'})
     .then(response => { if (!response.ok) throw new Error('Audio library unavailable'); return response.json(); })
     .then(data => { manifest = data; return data; })
     .catch(() => null);

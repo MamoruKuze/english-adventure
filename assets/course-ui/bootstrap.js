@@ -1,10 +1,16 @@
 /* One shared course shell and runtime; new courses provide data, not new pages. */
 (() => {
   const root=new URL('./',document.currentScript.src);
-  const configUrl=new URL(document.currentScript.dataset.course,document.baseURI);
+  const revision=new URL(document.currentScript.src).searchParams.get('v');
+  function resource(path,base=root){
+    const url=new URL(path,base);
+    if(revision)url.searchParams.set('v',revision);
+    return url;
+  }
+  const configUrl=resource(document.currentScript.dataset.course,document.baseURI);
   function script(name, attributes={}) {
     return new Promise((resolve,reject)=>{
-      const element=document.createElement('script');element.src=new URL(name,root).href;
+      const element=document.createElement('script');element.src=resource(name).href;
       for(const [key,value] of Object.entries(attributes))element.setAttribute(key,value);
       element.onload=resolve;element.onerror=reject;document.body.append(element);
     });
@@ -36,7 +42,7 @@
     localStorage.setItem(key,JSON.stringify(next));
   }
   window.CourseReady=(async()=>{
-    const [response,shellResponse]=await Promise.all([fetch(configUrl,{cache:'no-store'}),fetch(new URL('shell.html',root))]);
+    const [response,shellResponse]=await Promise.all([fetch(configUrl,{cache:'no-store'}),fetch(resource('shell.html'),{cache:'no-cache'})]);
     if(!response.ok||!shellResponse.ok)throw new Error('Course unavailable');
     const [course,shell]=await Promise.all([response.json(),shellResponse.text()]);
     if(!course.courseId||!course.phrases?.length||!course.sentences?.length||!course.videoConfig)throw new Error('Invalid course');
@@ -45,7 +51,7 @@
     document.title=`英语冒险岛 · ${course.courseId} ${course.version}`;
     document.body.innerHTML=shell;
     document.getElementById('courseFooter').textContent=`${course.courseId} ${course.version} · 识别分数仅供学习参考。语音识别可能由浏览器在线处理，请由家长同意后使用。`;
-    await script('../video-calibration/tool.js',{'data-config':new URL(course.videoConfig,configUrl).href});
+    await script('../video-calibration/tool.js',{'data-config':resource(course.videoConfig,configUrl).href});
     const videoConfig=await CourseVideo.ready;
     if(!videoConfig || videoConfig.courseId!==course.courseId || ['sentence-adventure','full-text'].some(module=>videoConfig.modules[module]?.length!==course.sentences.length))throw new Error('Course video references do not match');
     await script('course.js');
