@@ -1,16 +1,15 @@
-/* Shared phrase MP3 player. One audio element, one timer, no speech synthesis. */
+/* Shared phrase MP3 player. One audio element, no speech synthesis. */
 (() => {
   const root = new URL('../audio/jenny-en-us/', document.currentScript.src);
   const audio = new Audio();
   audio.preload = 'auto';
-  let manifest, generation = 0, timer;
+  let manifest, generation = 0;
   const ready = fetch(new URL('manifest.json', root))
     .then(response => { if (!response.ok) throw new Error('Audio library unavailable'); return response.json(); })
     .then(data => { manifest = data; return data; })
     .catch(() => null);
 
   function stop() {
-    clearTimeout(timer);
     generation++;
     audio.pause();
     try { audio.currentTime = 0; } catch (_) {}
@@ -40,12 +39,6 @@
     return manifest ? start() : ready.then(start);
   }
 
-  function schedule(text) {
-    stop();
-    const current = generation;
-    timer = setTimeout(() => { if (current === generation) play('phrases', text); }, 1000);
-  }
-
   function fitCard(element) {
     if (!element) return;
     element.style.fontSize = '';
@@ -55,5 +48,5 @@
     }
   }
   window.addEventListener('resize', () => fitCard(document.querySelector('.phraseCard .phraseword')));
-  window.PhraseAudio = {ready, stop, schedule, playPhrase: text => play('phrases', text), playWord: (text, context) => play('words', text, context), fitCard, get element() { return audio; }};
+  window.PhraseAudio = {ready, stop, playPhrase: text => play('phrases', text), playWord: (text, context) => play('words', text, context), fitCard, get element() { return audio; }};
 })();

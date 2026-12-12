@@ -76,7 +76,11 @@
     let frame, timer, cancelled = false;
     function cancel() {
       cancelled = true; cancelAnimationFrame(frame); clearInterval(timer);
-      for (const type of ['timeupdate','pause','ended','emptied']) video.removeEventListener(type, type==='timeupdate'?check:cancel);
+      for (const type of ['timeupdate','pause','ended','emptied']) video.removeEventListener(type, type==='timeupdate'?check:onStop);
+    }
+    function onStop() {
+      // Ignore queued pause events from a previous clip after a rapid replay.
+      if (video.paused || video.ended) cancel();
     }
     function check() {
       if (cancelled || video.paused) return;
@@ -84,7 +88,7 @@
     }
     function tick() { check(); if (!cancelled) frame = requestAnimationFrame(tick); }
     video.addEventListener('timeupdate',check);
-    for (const type of ['pause','ended','emptied']) video.addEventListener(type,cancel);
+    for (const type of ['pause','ended','emptied']) video.addEventListener(type,onStop);
     timer = setInterval(check,20); tick();
     return cancel;
   }
