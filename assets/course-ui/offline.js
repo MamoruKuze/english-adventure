@@ -1,4 +1,6 @@
 window.ReadingEngine=(()=>{
+  const android=/Android/i.test(navigator.userAgent);
+  let historyErrors=[],workerKind,paused=false;
   const url=new URL(document.currentScript.src);
   url.pathname=url.pathname.replace(/offline\.js$/,'whisper-worker.js');
   // Keep the existing manual engine choice across the model upgrade.
@@ -15,13 +17,13 @@ window.ReadingEngine=(()=>{
     port=worker=null;
     clearTimeout(timeout);
   }
-  function failed(){
+  function failed(error){
     disconnect();
-    state={phase:'failed'};
+    state={...state,phase:'failed',errors:[...(state.errors||[]),String(error)]};
     session?.fail('离线识别中断，请重试。');
     notify();
   }
-  function start(shared=true,retry=false,single=false){
+  function start(shared=true,retry=false,single=false,scalar=false){
     disconnect();
     state={phase:'loading'};
     notify();
@@ -29,20 +31,34 @@ window.ReadingEngine=(()=>{
     try{
       const options={type:'module',name:retry?'whisper-'+Date.now():'whisper-tiny-en-q8'};
       const workerURL=new URL(url);
+      if(scalar)workerURL.searchParams.set('scalar','1');
+      if(android)options.name+='-'+url.search+'-'+(scalar?'scalar':single?'single':'auto');
+      workerKind=useShared?'SharedWorker':'Worker';
       if(single)workerURL.searchParams.set('single','1');
       worker=useShared?new SharedWorker(workerURL,options):new Worker(workerURL,options);
       port=worker.port||worker;
       const current=port;
-      const watch=()=>{clearTimeout(timeout);timeout=setTimeout(failed,120000)};
-      watch();
-      worker.onerror=()=>{
+      function recover(error){
         if(current!==port)return;
-        if(useShared&&!state.total)start(false,retry,single);
-        else failed();
-      };
+        if(useShared&&!state.total){
+          historyErrors.push(String(error));
+          start(false,retry,single,scalar);
+        }else if(android&&state.phase==='init'&&!scalar){
+          historyErrors.push(String(error));
+          start(false,retry,true,true);
+        }else failed(error);
+      }
+      const watch=()=>{clearTimeout(timeout);timeout=setTimeout(()=>recover('Worker timeout: '+state.phase),120000)};
+      watch();
+      worker.onerror=e=>recover(e.message||'Worker error');
+      port.onmessageerror=()=>recover('Worker messageerror');
       port.onmessage=({data})=>{
         if(current!==port)return;
-        if(data.phase==='single'&&!single){start(shared,retry,true);return}
+        if(data.phase==='single'||data.phase==='scalar'){
+          historyErrors.push(...(data.errors||[]));
+          start(shared,retry,true,data.phase==='scalar');
+          return;
+        }
         if(data.phase){
           state=data;
           clearTimeout(timeout);
@@ -51,7 +67,16 @@ window.ReadingEngine=(()=>{
         }else if(data.id===session?.id)session.result(data);
       };
       port.start?.();
-    }catch{if(useShared)start(false,retry,single);else failed()}
+    }catch(e){if(useShared){historyErrors.push(String(e));start(false,retry,single,scalar)}else failed(e)}
+  }
+  function diagnostics(){
+    const errors=historyErrors.concat(state.errors||[]);
+    return {
+      推理后端:state.backend||'未知',运行库文件:state.binary||'未知',
+      线程数:state.threads??'未知',工作线程:workerKind||'未知',
+      跨源隔离:state.isolated??'未知',初始化状态:state.phase,
+      初始化阶段:state.stage||'启动',加载及回退错误:errors
+    };
   }
   function paint(container){
     if(!container)return;
@@ -70,7 +95,10 @@ window.ReadingEngine=(()=>{
   const panel='<div class="modelStatus" style="font:12px/1.5 system-ui;color:#466481"><span></span> <progress max="100" aria-label="模型加载进度" style="width:76px" hidden></progress> <button type="button" hidden>重试</button></div>';
   function mount(container){
     container.innerHTML=panel;
-    container.querySelector('button').onclick=()=>start(true,true);
+    container.querySelector('button').onclick=()=>{
+      historyErrors=(state.errors||[]).slice(-3);
+      start(true,true);
+    };
     paint(container);
   }
   function choose(value){
@@ -96,16 +124,17 @@ window.ReadingEngine=(()=>{
       samples=[];
       if(session===r)session=null;
     }
-    function fail(reason,error='offline'){
+    function fail(reason,error='offline',message){
       if(ended)return;
       abort();
-      r.onerror({error,reason});
+      r.onerror({error,reason,message});
     }
     const silence=()=>fail('未检测到清晰朗读，请再试一次。','no-speech');
     const r={id:++request,abort,fail,
-      result({error,text}){
+      result({error,text,inferenceMs,featureMs,pipelineMs}){
+        r.metrics={纯推理耗时毫秒:inferenceMs??"未知",声学特征耗时毫秒:featureMs??"未知",识别流水线耗时毫秒:pipelineMs??"未知"};
         if(ended)return;
-        if(error)return fail('离线识别失败，请重试。');
+        if(error)return fail('离线识别失败，请重试。','offline',error);
         if(!text)return silence();
         abort();
         r.onresult({results:[Object.assign([{transcript:text}],{isFinal:true})]});
@@ -134,7 +163,7 @@ window.ReadingEngine=(()=>{
           if(ended)return;
           timer=setTimeout(()=>fail('识别超时，请重试。'),90000);
           port.postMessage({id:r.id,samples:audio,voiced},[audio.buffer]);
-        }catch{fail('无法处理本次录音，请重试。')}
+        }catch(e){fail('无法处理本次录音，请重试。',e.name,e.message)}
       },
       async start(){
         session=r;
@@ -173,13 +202,26 @@ window.ReadingEngine=(()=>{
           node.connect(context.destination);
           timer=setTimeout(()=>r.stop(),22000);
           r.onstart();
-        }catch(e){fail(e.name==='NotAllowedError'?'请允许麦克风访问。':'无法启动麦克风。',e.name)}
+        }catch(e){fail(e.name==='NotAllowedError'?'请允许麦克风访问。':'无法启动麦克风。',e.name,e.message)}
       }
     };
     return r;
   }
-  addEventListener('pagehide',e=>{session?.abort();if(!e.persisted)disconnect()});
+  addEventListener('pagehide',e=>{
+    session?.abort();
+    // A frozen Android page can otherwise keep a second ONNX heap alive.
+    if(!e.persisted||(android&&workerKind==='Worker')){
+      paused=e.persisted;
+      disconnect();
+      if(paused)state={phase:'loading'};
+    }
+  });
+  addEventListener('pageshow',e=>{
+    if(!android||!e.persisted)return;
+    try{mode=sessionStorage.getItem(preference)==='native'?'native':'offline'}catch{}
+    if(paused){paused=false;start()}else notify();
+  });
   setTimeout(start,0);
-  return {create,choose,paint,mount,observe(fn){observers.add(fn);fn()},
+  return {create,choose,paint,mount,diagnostics,observe(fn){observers.add(fn);fn()},
     get mode(){return mode},get ready(){return mode==='native'||state.phase==='ready'}};
 })();

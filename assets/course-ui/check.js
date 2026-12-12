@@ -13,6 +13,20 @@
     ReadingEngine.paint($('modelHome'));
     ReadingEngine.paint($('offlineHint'));
     if(!active)read.disabled=!ReadingEngine.ready;
+    const info=ReadingEngine.diagnostics();
+    if(!$('checkPractice').hidden&&!active){
+      if(engine.value==='offline'&&info.初始化状态==='failed'){
+        $('checkPractice').append($('checkDetails'));
+        $('checkReport').value=JSON.stringify({
+          检测时间:new Date().toISOString(),网站版本:$('buildVersion').textContent,
+          浏览器及版本:navigator.userAgent,识别API:'Whisper Tiny.en ONNX Q8',
+          ...info,纯推理耗时毫秒:'未执行',原始错误信息:info.加载及回退错误.join(' / ')||unknown
+        },null,2);
+      }else if($('checkDetails').parentElement===$('checkPractice')){
+        $('checkDetails').open=false;
+        $('checkResult').append($('checkDetails'));
+      }
+    }
   }
   ReadingEngine.observe(syncEngine);
   engine.onchange=()=>{
@@ -99,6 +113,7 @@
     const data={time:Date.now(),pass,offline:run.offline};
     summary(data);
     try{localStorage.setItem(storage,JSON.stringify(data))}catch{}
+    $('checkResult').append($('checkDetails'));
     $('checkPractice').hidden=true;
     $('checkResult').hidden=false;
     $('checkVerdict').classList.toggle('pass',pass);
@@ -115,7 +130,8 @@
       标准化文本:shown?speech.contextualTokens(speech.norm(target),speech.norm(shown)).join(' '):unknown,
       匹配得分:score===null?'未评分':score+'%',通过标准:speech.threshold+'%',
       判定:pass?'通过':'未通过',说明:reason,原始错误代码:run.code||unknown,
-      原始错误信息:run.message||unknown,耗时毫秒:elapsed
+      ...(run.offline?{...ReadingEngine.diagnostics(),纯推理耗时毫秒:'未完成',...run.recognizer?.metrics}:{}),
+      原始错误信息:run.message||(run.offline?ReadingEngine.diagnostics().加载及回退错误.slice(-1)[0]:null)||unknown,耗时毫秒:elapsed
     };
     function display(){
       const rows={'识别方式':run.offline?'本地离线':'浏览器原生','浏览器识别接口':speech.api()?'支持':'不支持','麦克风权限':report.麦克风权限,
