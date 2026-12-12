@@ -35,12 +35,12 @@ body.sentence .word .readtoken:focus-visible{outline:2px solid #62a9f4;outline-o
 
 /* Full-text victory only */
 #readingVictory{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#48301066;touch-action:none}
-.victoryCard{position:relative;isolation:isolate;overflow:hidden;text-align:center;width:min(91vw,410px);padding:clamp(12px,4vh,32px) 4px;border:5px solid #fff9da;border-radius:32px;background:radial-gradient(ellipse,#fffde0 12%,#ffe577 60%,#ffb52a);box-shadow:0 7px #e59118,0 0 40px #ffdd68;animation:victoryPop .32s ease-out}
+.victoryCard{position:relative;isolation:isolate;overflow:hidden;text-align:center;width:min(80vw,320px,94svh);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 0 6px;container-type:inline-size;border:5px solid #fff9da;border-radius:32px;background:radial-gradient(ellipse,#fffde0 12%,#ffe577 60%,#ffb52a);box-shadow:0 7px #e59118,0 0 40px #ffdd68;animation:victoryPop .32s ease-out}
 .victoryCard::before{content:'';position:absolute;inset:-75%;z-index:-1;background:repeating-conic-gradient(#fff9c580 0deg 9deg,transparent 10deg 22.5deg);animation:victoryRays 1s linear}
-.victoryCard strong,.victoryCard b{position:relative;z-index:2;display:block;color:#943e0b;font-size:clamp(31px,9vw,44px);font-weight:1000;text-shadow:0 3px white}
-.victoryCard b{font-size:clamp(15px,4.6vw,21px);text-shadow:0 1px white}
-.victoryPrize{position:relative;z-index:2;width:1.45em;margin:.1em auto .16em;font-size:min(30vw,32vh,130px);line-height:1.25;animation:victoryBounce .48s ease-in-out 2}
-.victoryPrize .readButtonStar{width:.56em;height:.56em;top:auto;right:-.04em;bottom:0}
+.victoryCard strong,.victoryCard b{position:relative;z-index:2;display:block;color:#d72a0b;font-size:min(12vw,48px);font-size:15.6cqw;line-height:1.15;font-weight:1000;text-shadow:0 3px 0 white,2px 0 white,-2px 0 white,0 -2px white,0 5px 5px #e59118}
+.victoryCard b{font-size:min(7vw,28px);font-size:9cqw;line-height:1.27;color:#963506;text-shadow:0 2px white,1px 0 white,-1px 0 white,0 -1px white}
+.victoryPrize{position:relative;z-index:2;width:51%;min-height:0;margin:2% auto;animation:victoryBounce .48s ease-in-out 2}
+#readingVictory .victoryClose{position:absolute;z-index:4;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border:none;border-radius:50%;background:radial-gradient(circle,#fff 51%,#ee9c10 53% 58%,transparent 60%);color:#913c04;font:900 26px/1 system-ui;box-shadow:none}
 .victoryCard i{position:absolute;inset:0;display:grid;place-items:center;font:900 20px system-ui;animation:victoryBurst .97s ease-out both}
 @keyframes victoryBurst{from{transform:scale(.4)}75%,100%{transform:translate(var(--dx),var(--dy)) rotate(230deg)}100%{opacity:.35}}
 @keyframes victoryRays{to{transform:rotate(30deg)}}
